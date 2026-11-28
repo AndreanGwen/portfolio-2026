@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import TargetCursor from "@/components/TargetCursor";
 import CursorProvider from "./component/CursorProvider/page";
 import { StateContextProvider } from "@/context/StateContext";
+import ChatWidget from "@/components/ChatWidget";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -48,6 +49,7 @@ export default function RootLayout({
         <StateContextProvider>
           <CursorProvider />
           <div className="min-h-full flex flex-col">{children}</div>
+          <ChatWidget />
         </StateContextProvider>
       </body>
     </html>

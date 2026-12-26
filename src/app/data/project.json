@@ -63,5 +63,22 @@
     "year": "2025",
     "type": "Course Project 3",
     "url": "https://github.com/AndreanGwen/IOT_Development.git"
+  },
+  {
+    "id": 6,
+    "name": "AkuTani: AI-Powered Crop Forecasting and Pest Detection",
+    "image": "https://res.cloudinary.com/dgnnshujm/image/upload/v1798265018/Screenshot_2026-12-26_at_13.00.39_r7td1i.png",
+    "category": "Fullstack Web Development and YOLO integration",
+    "description": "AkuTani is an AI-powered precision agriculture platform designed to help farmers make data-driven planting decisions. It integrates real-time weather forecasts from BMKG with crop suitability analysis and YOLO-based pest detection. The platform provides location-specific crop recommendations, planting forecasts, image-based pest identification, and an AI-powered agricultural assistant to support farmers in optimizing cultivation and managing agricultural risks.",
+    "specifications": ["Web", "YOLO11s", "NestJS", "RestAPI"],
+    "task": [
+      "Real-Time BMKG API",
+      "integration YOLO11s",
+      "REST API Communication",
+      "Forecasting"
+    ],
+    "year": "2025",
+    "type": "AI Project",
+    "url": "akutani.web,id"
   }
 ]

@@ -1,19 +1,15 @@
 "use client";
 
-import { useStateContext } from "@/context/StateContext";
-import { MessageCircle, Send, X } from "lucide-react";
 import { FormEvent, ReactNode, useEffect, useRef, useState } from "react";
+import { MessageCircle, Send, X } from "lucide-react";
+import { chatSuggestions, chatWelcome } from "@/lib/portfolio-data";
 
 type ChatMessage = {
   role: "user" | "assistant";
   content: string;
 };
 
-const suggestions = [
-  "Siapa AndreanGwen?",
-  "What projects has he built?",
-  "Bagaimana cara menghubunginya?",
-];
+const welcome: ChatMessage = { role: "assistant", content: chatWelcome };
 
 function safeHttpUrl(value: string) {
   try {
@@ -26,8 +22,7 @@ function safeHttpUrl(value: string) {
 }
 
 function renderMessage(content: string) {
-  const pattern =
-    /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s)]+)/g;
+  const pattern = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s)]+)/g;
   const nodes: ReactNode[] = [];
   let last = 0;
   let key = 0;
@@ -44,7 +39,7 @@ function renderMessage(content: string) {
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="cursor-target cursor-none underline"
+          className="chat-link"
         >
           {match[1] || href}
         </a>
@@ -59,35 +54,14 @@ function renderMessage(content: string) {
   return nodes;
 }
 
-const welcome: ChatMessage = {
-  role: "assistant",
-  content:
-    "Hai, saya asisten portfolio AndreanGwen. Tanya tentang skill, proyek, atau cara menghubunginya — dalam Bahasa Indonesia atau English.",
-};
-
-export default function ChatWidget() {
-  const { _dark_mode } = useStateContext();
+export function ChatWidget() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [pending, setPending] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([welcome]);
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
-    inputRef.current?.focus();
-  }, [open, messages, pending]);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+  const sendRef = useRef<(text: string) => void>(() => {});
 
   async function send(text: string) {
     const content = text.trim();
@@ -119,7 +93,7 @@ export default function ChatWidget() {
           content:
             data.reply ||
             data.error ||
-            "Maaf, saya tidak bisa menjawab sekarang.",
+            "Sorry, I can't answer that right now.",
         },
       ]);
     } catch {
@@ -127,7 +101,7 @@ export default function ChatWidget() {
         ...current,
         {
           role: "assistant",
-          content: "Koneksi gagal. Coba lagi sebentar.",
+          content: "Connection failed. Please try again in a moment.",
         },
       ]);
     } finally {
@@ -135,49 +109,61 @@ export default function ChatWidget() {
     }
   }
 
+  useEffect(() => {
+    sendRef.current = send;
+  });
+
+  useEffect(() => {
+    const onOpen = (event: Event) => {
+      const detail = (event as CustomEvent<{ prompt?: string }>).detail;
+      setOpen(true);
+      if (detail?.prompt) {
+        window.setTimeout(() => sendRef.current(detail.prompt ?? ""), 60);
+      }
+    };
+    window.addEventListener("portfolio:chat", onOpen);
+    return () => window.removeEventListener("portfolio:chat", onOpen);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
+    inputRef.current?.focus();
+  }, [open, messages, pending]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   function onSubmit(event: FormEvent) {
     event.preventDefault();
     void send(input);
   }
 
-  const panel = _dark_mode
-    ? "bg-zinc-950 text-white border-white/15"
-    : "bg-[#f7f7f7] text-gray-900 border-black/15";
-  const muted = _dark_mode ? "text-white/45" : "text-black/45";
-  const bubbleAssistant = _dark_mode
-    ? "bg-white/8 text-white/85"
-    : "bg-black/5 text-gray-800";
-  const bubbleUser = "bg-[#ff7500] text-white";
-
   return (
-    <div
-      className="fixed bottom-5 right-5 z-[1001] flex flex-col items-end gap-3"
-      data-lenis-prevent
-    >
+    <div className="chat-root" data-lenis-prevent>
       {open && (
         <section
           data-lenis-prevent
-          className={`flex w-[min(100vw-2.5rem,24rem)] flex-col border shadow-2xl ${panel}`}
-          style={{ height: "min(34rem, calc(100vh - 7rem))" }}
-          aria-label="Portfolio chat"
+          className="chat-panel"
+          aria-label="Portfolio assistant chat"
         >
-          <header
-            className={`flex items-center justify-between border-b px-4 py-3 ${
-              _dark_mode ? "border-white/10" : "border-black/10"
-            }`}
-          >
+          <header className="chat-head">
             <div>
-              <p
-                className={`font-jetbrains text-[11px] tracking-wide ${muted}`}
-              >
-                // assistant.portfolio
+              <p className="label-mono no-rule chat-kicker">
+                <span className="live-dot" /> portfolio.assistant
               </p>
-              <p className="inter text-sm font-medium">AndreanGwen</p>
+              <p className="chat-title">AndreanGwen</p>
             </div>
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className={`cursor-target cursor-none p-1 ${muted}`}
+              className="chat-icon-btn"
               aria-label="Close chat"
             >
               <X size={16} />
@@ -187,37 +173,33 @@ export default function ChatWidget() {
           <div
             ref={listRef}
             data-lenis-prevent
-            className="flex-1 min-w-0 w-full space-y-3 overflow-x-hidden overflow-y-auto overscroll-contain px-4 py-4"
+            className="chat-list"
           >
             {messages.map((message, index) => (
               <div
                 key={`${message.role}-${index}`}
-                className={`flex w-full min-w-0 ${message.role === "user" ? "justify-end" : "justify-start"}`}
+                className={`chat-row ${message.role === "user" ? "is-user" : "is-assistant"}`}
               >
                 <p
-                  className={`min-w-0 max-w-[85%] wrap-anywhere whitespace-pre-wrap px-3 py-2 text-sm leading-relaxed ${
-                    message.role === "user" ? bubbleUser : bubbleAssistant
-                  }`}
+                  className={`chat-bubble ${message.role === "user" ? "chat-bubble--user" : "chat-bubble--assistant"}`}
                 >
                   {renderMessage(message.content)}
                 </p>
               </div>
             ))}
             {pending && (
-              <p className={`font-jetbrains text-xs ${muted}`}>thinking…</p>
+              <p className="chat-thinking" role="status">
+                Thinking…
+              </p>
             )}
             {messages.length === 1 && (
-              <div className="flex flex-col gap-2 pt-1">
-                {suggestions.map((suggestion) => (
+              <div className="chat-suggestions">
+                {chatSuggestions.map((suggestion) => (
                   <button
                     key={suggestion}
                     type="button"
                     onClick={() => void send(suggestion)}
-                    className={`cursor-target cursor-none border px-3 py-2 text-left font-jetbrains text-xs transition-colors ${
-                      _dark_mode
-                        ? "border-white/15 text-white/70 hover:bg-white/8"
-                        : "border-black/15 text-gray-700 hover:bg-black/5"
-                    }`}
+                    className="chat-suggestion"
                   >
                     {suggestion}
                   </button>
@@ -226,18 +208,17 @@ export default function ChatWidget() {
             )}
           </div>
 
-          <form
-            onSubmit={onSubmit}
-            className={`flex items-end gap-2 border-t p-3 ${
-              _dark_mode ? "border-white/10" : "border-black/10"
-            }`}
-          >
+          <form onSubmit={onSubmit} className="chat-form">
+            <label className="sr-only" htmlFor="chat-input">
+              Ask about Andrean
+            </label>
             <textarea
+              id="chat-input"
               ref={inputRef}
               value={input}
               rows={1}
               maxLength={800}
-              placeholder="Tanya tentang Andrean…"
+              placeholder="Ask about Andrean…"
               onChange={(event) => setInput(event.target.value)}
               onKeyDown={(event) => {
                 if (event.key === "Enter" && !event.shiftKey) {
@@ -245,34 +226,32 @@ export default function ChatWidget() {
                   void send(input);
                 }
               }}
-              className={`max-h-24 min-h-10 flex-1 resize-none bg-transparent px-2 py-2 text-sm outline-none placeholder:text-current/35 ${
-                _dark_mode ? "text-white" : "text-gray-900"
-              }`}
+              className="chat-input"
             />
             <button
               type="submit"
               disabled={pending || !input.trim()}
-              className="cursor-target cursor-none flex h-10 w-10 shrink-0 items-center justify-center bg-[#ff7500] text-white disabled:opacity-40"
+              className="chat-send"
               aria-label="Send message"
             >
               <Send size={15} />
             </button>
           </form>
+          <p className="chat-note">
+            Answers come from portfolio facts · not Andrean himself
+          </p>
         </section>
       )}
 
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
-        className={`cursor-target cursor-none flex h-12 w-12 items-center justify-center border shadow-lg ${
-          _dark_mode
-            ? "border-white/20 bg-zinc-950 text-white"
-            : "border-black/15 bg-white text-gray-900"
-        }`}
-        aria-label={open ? "Close chat" : "Open chat"}
+        className="chat-launcher"
+        aria-label={open ? "Close chat" : "Ask AI — open portfolio assistant"}
         aria-expanded={open}
       >
         {open ? <X size={18} /> : <MessageCircle size={18} />}
+        <span className="chat-launcher-label">{open ? "Close" : "Ask AI"}</span>
       </button>
     </div>
   );

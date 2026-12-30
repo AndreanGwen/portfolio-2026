@@ -1,0 +1,365 @@
+/* ------------------------------------------------------------------ */
+/*  Shared building blocks: brand, buttons, React Bits primitives      */
+/* ------------------------------------------------------------------ */
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--ivory);
+  line-height: 1;
+}
+.brand-chip {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.16),
+    0 8px 20px -8px rgba(0, 0, 0, 0.9);
+  transition: transform 0.5s var(--ease-spring);
+}
+.brand-chip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.brand-word {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 21px;
+  letter-spacing: -0.05em;
+}
+.brand:hover .brand-chip {
+  transform: rotate(-8deg) scale(1.06);
+}
+
+/* Glare sheen (React Bits' GlareHover, CSS edition) ------------------ */
+.glare {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.glare-sheen {
+  position: absolute;
+  top: -60%;
+  bottom: -60%;
+  left: 0;
+  width: 46%;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.34) 45%,
+    rgba(255, 255, 255, 0.08) 60%,
+    transparent 100%
+  );
+  transform: translateX(-180%) skewX(-18deg);
+  transition: transform 0.95s var(--ease-out);
+  opacity: 0.9;
+}
+.glare:hover .glare-sheen,
+.glare:focus-visible .glare-sheen {
+  transform: translateX(330%) skewX(-18deg);
+}
+.glare > :not(.glare-sheen) {
+  position: relative;
+  z-index: 1;
+}
+
+/* GitHub button ------------------------------------------------------ */
+.gh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  white-space: nowrap;
+  transition:
+    background-color 0.35s var(--ease-out),
+    border-color 0.35s var(--ease-out),
+    color 0.35s var(--ease-out),
+    transform 0.35s var(--ease-out),
+    box-shadow 0.35s var(--ease-out);
+}
+.gh-btn--ivory {
+  background: var(--ivory);
+  color: #0a0b0e;
+  box-shadow: 0 14px 34px -14px rgba(244, 241, 234, 0.5);
+}
+.gh-btn--ivory .glare-sheen {
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.85) 45%,
+    rgba(255, 255, 255, 0.2) 60%,
+    transparent 100%
+  );
+}
+.gh-btn--outline {
+  border: 1px solid var(--line-2);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ivory);
+  backdrop-filter: blur(10px);
+}
+.gh-btn--ghost {
+  height: 44px;
+  padding: 0 14px;
+  color: var(--text-2);
+  border: 1px solid transparent;
+}
+.gh-btn--icon {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 13px;
+  border: 1px solid var(--line-2);
+  background: rgba(255, 255, 255, 0.03);
+}
+.gh-btn-mark {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  transition: transform 0.55s var(--ease-spring);
+}
+.gh-btn-label {
+  line-height: 1;
+}
+.gh-btn-arrow {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  overflow: hidden;
+  margin-left: 2px;
+}
+.gh-btn-arrow svg {
+  grid-area: 1 / 1;
+  transition: transform 0.45s var(--ease-out);
+}
+.gh-btn-arrow svg:last-child {
+  transform: translate(-140%, 140%);
+}
+.gh-btn:hover {
+  transform: translateY(-2px);
+}
+.gh-btn--ivory:hover {
+  background: #ffffff;
+  box-shadow: 0 18px 40px -14px rgba(244, 241, 234, 0.6);
+}
+.gh-btn--outline:hover {
+  border-color: rgba(244, 241, 234, 0.36);
+  background: rgba(255, 255, 255, 0.07);
+}
+.gh-btn--ghost:hover {
+  color: var(--ivory);
+  background: rgba(255, 255, 255, 0.05);
+}
+.gh-btn:hover .gh-btn-mark {
+  transform: rotate(-10deg) scale(1.1);
+}
+.gh-btn--icon:hover .gh-btn-mark {
+  transform: rotate(-12deg) scale(1.12);
+}
+.gh-btn--icon .glare-sheen {
+  width: 80%;
+}
+.gh-btn:hover .gh-btn-arrow svg:first-child {
+  transform: translate(140%, -140%);
+}
+.gh-btn:hover .gh-btn-arrow svg:last-child {
+  transform: translate(0, 0);
+}
+
+/* SpotlightCard ------------------------------------------------------ */
+.spotlight {
+  --sx: 50%;
+  --sy: 50%;
+  --so: 0;
+  --spot-color: #7f99ff;
+  --spot-intensity: 0.16;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(
+    440px circle at var(--sx) var(--sy),
+    color-mix(in srgb, var(--spot-color) 42%, transparent),
+    transparent 64%
+  );
+  opacity: calc(var(--so) * var(--spot-intensity) * 3.2);
+  transition: opacity 0.5s ease;
+}
+.spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    280px circle at var(--sx) var(--sy),
+    color-mix(in srgb, var(--spot-color) 78%, transparent),
+    transparent 70%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  opacity: calc(var(--so) * 0.75);
+  transition: opacity 0.5s ease;
+}
+.spotlight > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ScrollReveal ------------------------------------------------------- */
+.rb-scroll-reveal {
+  text-wrap: pretty;
+}
+.rb-word {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+}
+
+/* ScrollVelocity ----------------------------------------------------- */
+.velocity {
+  width: 100%;
+  overflow: hidden;
+}
+.velocity-row {
+  overflow: hidden;
+  white-space: nowrap;
+}
+.velocity-track {
+  display: inline-flex;
+  white-space: nowrap;
+  will-change: transform;
+}
+.velocity-copy {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+
+/* Threads canvas ----------------------------------------------------- */
+.rb-threads {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+/* Radix Sheet -------------------------------------------------------- */
+.sheet-overlay {
+  background: rgba(3, 4, 6, 0.72);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.sheet-overlay[data-state="open"] {
+  animation: sheetFadeIn 0.35s var(--ease-out) both;
+}
+.sheet-overlay[data-state="closed"] {
+  animation: sheetFadeOut 0.25s ease both;
+}
+.sheet-content {
+  inset-block: 0;
+  right: 0;
+  width: min(92vw, 430px);
+  background:
+    radial-gradient(120% 60% at 100% 0%, rgba(127, 153, 255, 0.12), transparent 60%),
+    #080a0e;
+  border-left: 1px solid var(--line-2);
+  box-shadow: -30px 0 80px -30px rgba(0, 0, 0, 0.9);
+  outline: none;
+}
+.sheet-content[data-state="open"] {
+  animation: sheetIn 0.5s var(--ease-out) both;
+}
+.sheet-content[data-state="closed"] {
+  animation: sheetOut 0.3s cubic-bezier(0.5, 0, 0.75, 0) both;
+}
+@keyframes sheetFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes sheetFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes sheetIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes sheetOut {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* Radix Tooltip ------------------------------------------------------ */
+.tooltip-content {
+  padding: 6px 11px;
+  border-radius: 9px;
+  background: #f4f1ea;
+  color: #0a0b0e;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  white-space: nowrap;
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.7);
+  transform-origin: var(--radix-tooltip-content-transform-origin);
+}
+.tooltip-content[data-state="delayed-open"],
+.tooltip-content[data-state="instant-open"] {
+  animation: tooltipIn 0.22s var(--ease-out) both;
+}
+@keyframes tooltipIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

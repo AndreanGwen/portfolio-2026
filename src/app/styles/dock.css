@@ -1,0 +1,114 @@
+/* ------------------------------------------------------------------ */
+/*  Floating section dock (React Bits Dock, Panda edition)             */
+/* ------------------------------------------------------------------ */
+
+.dock {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  z-index: 70;
+  translate: -50% 0;
+  opacity: 0;
+  transform: translateY(18px) scale(0.96);
+  pointer-events: none;
+  transition:
+    opacity 0.5s var(--ease-out),
+    transform 0.6s var(--ease-out);
+}
+.dock.is-shown {
+  opacity: 0.78;
+  transform: none;
+  pointer-events: auto;
+}
+.dock.is-shown:hover,
+.dock.is-shown:focus-within {
+  opacity: 1;
+}
+.dock.is-hidden {
+  opacity: 0;
+  transform: translateY(18px) scale(0.96);
+  pointer-events: none;
+}
+.dock-panel {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 6px 9px 7px;
+  border-radius: 20px;
+  background: rgba(11, 13, 18, 0.8);
+  border: 1px solid var(--line-2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  backdrop-filter: blur(20px) saturate(1.5);
+  box-shadow:
+    0 26px 60px -24px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+.dock-cell {
+  display: grid;
+  place-items: center;
+}
+.dock-tile {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  will-change: width, height;
+}
+.dock-link {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  color: var(--text-2);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid transparent;
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+}
+.dock-link svg:not(.dock-github) {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.8;
+}
+.dock-link:hover {
+  color: var(--ivory);
+  background: rgba(255, 255, 255, 0.085);
+}
+.dock-link.is-active {
+  color: var(--ivory);
+  background: rgba(244, 241, 234, 0.12);
+  border-color: rgba(244, 241, 234, 0.18);
+}
+.dock-link.is-active::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  width: 3px;
+  height: 3px;
+  margin-left: -1.5px;
+  border-radius: 50%;
+  background: var(--mint);
+}
+.dock-github {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+.dock-sep {
+  width: 1px;
+  height: 26px;
+  align-self: center;
+  margin-inline: 4px;
+  background: var(--line-2);
+}
+
+@media (max-width: 1023px) {
+  .dock {
+    display: none;
+  }
+}

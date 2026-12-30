@@ -1,8 +1,9 @@
 [
   {
     "id": 1,
+    "slug": "bnsp",
     "name": "Certificate of Competence",
-    "image": "https://res.cloudinary.com/dgnnshujm/image/upload/v1771559431/IMG_20251030_0001_ienpuc.jpg",
+    "image": "/images/credentials/bnsp.webp",
     "category": "Network and Engineering",
     "description": "A nationally recognized competency certificate issued by the National Professional Certification Agency (BNSP), verifying professional skills and competencies based on Indonesian National Work Competency Standards (SKKNI).",
     "specifications": [
@@ -17,8 +18,9 @@
   },
   {
     "id": 2,
+    "slug": "media-sarana-data",
     "name": "PT. Media Sarana Data",
-    "image": "https://res.cloudinary.com/dgnnshujm/image/upload/v1771557444/IMG_20251030_0003_awqmyz.jpg",
+    "image": "/images/credentials/media-sarana-data.webp",
     "category": "Software Engineering",
     "description": "A nationally recognized competency certificate issued by the National Professional Certification Agency (BNSP), verifying professional skills and competencies based on Indonesian National Work Competency Standards (SKKNI).",
     "specifications": [
@@ -33,8 +35,9 @@
   },
   {
     "id": 3,
+    "slug": "mern-wpu",
     "name": "MERN Stack WPU",
-    "image": "https://res.cloudinary.com/dgnnshujm/image/upload/v1771562871/Screenshot_2026-02-20_at_11.47.43_eucbfq.png",
+    "image": "/images/credentials/mern-wpu.webp",
     "category": "Software Engineering",
     "description": "Completed an intensive MERN Stack course by Web Programming UNPAS, gaining practical experience in building full-stack web applications using MongoDB, Express.js, React, and Node.js.",
     "specifications": ["MongoDB", "ExpressJS", "React", "NodeJS"],
@@ -44,8 +47,9 @@
   },
   {
     "id": 4,
+    "slug": "peduly",
     "name": "Peduly Volunteer",
-    "image": "https://res.cloudinary.com/dgnnshujm/image/upload/v1784085435/Peduly_Volunteer-1_iiyd7q.png",
+    "image": "/images/credentials/peduly.webp",
     "category": "Volunteer Certificate",
     "description": "Participated as a volunteer in a community iftar event for orphans, contributing to event preparation, coordination, and distribution of meals while promoting teamwork and social responsibility.",
     "specifications": ["-", "-", "-", "-"],
@@ -55,8 +59,9 @@
   },
   {
     "id": 5,
+    "slug": "fundamental-javascript",
     "name": "Fundamental Javascript",
-    "image": "https://res.cloudinary.com/dgnnshujm/image/upload/v1771563107/Screenshot_2026-02-20_at_11.51.42_it3qvi.png",
+    "image": "/images/credentials/fundamental-js.webp",
     "category": "Software Engineering",
     "description": "Completed the Fundamental JavaScript for Beginners course by Dunia Coding, learning core JavaScript concepts including variables, data types, operators, conditional statements, loops, functions, arrays, and basic problem-solving techniques for web development.",
     "specifications": ["Variable", "Array", "Operator", "Condition"],
@@ -73,8 +78,9 @@
   },
   {
     "id": 6,
+    "slug": "cti-group",
     "name": "CTI Group",
-    "image": "https://res.cloudinary.com/dgnnshujm/image/upload/v1784086010/CTI-1_zer3id.png",
+    "image": "/images/credentials/cti-group.webp",
     "category": "Software Engineering",
     "description": "Participated in the Binus Festival Career Seminar hosted by CTI Group, exploring workplace agility, adaptability, flexibility, and collaboration. The webinar provided insights into professional development, industry expectations, and effective teamwork in the technology sector.",
     "specifications": [
@@ -94,8 +100,9 @@
   },
   {
     "id": 7,
+    "slug": "himti-binus",
     "name": "HIMTI Binus University",
-    "image": "https://res.cloudinary.com/dgnnshujm/image/upload/v1786070312/UI_UX_TechFest_cxfhxn.png",
+    "image": "/images/credentials/himti.webp",
     "category": "UI/UX Design",
     "description": "Participated in a UI/UX Design competition held by HIMTI Binus University, showcasing creativity and innovation in designing user-friendly interfaces for various applications and platforms.",
     "specifications": [
@@ -109,9 +116,10 @@
     "type": "Competition"
   },
   {
-    "id": 7,
+    "id": 8,
+    "slug": "ifest",
     "name": "UX Design IFEST 2026",
-    "image": "https://res.cloudinary.com/dgnnshujm/image/upload/v1791945936/Screenshot_2026-10-14_at_09.45.30_wwa7eo.png",
+    "image": "/images/credentials/ifest.webp",
     "category": "UI/UX Design",
     "description": "Participated in a UI/UX Design competition held by IFEST UNPAD, showcasing creativity and innovation in designing user-friendly interfaces for various applications and platforms.",
     "specifications": [

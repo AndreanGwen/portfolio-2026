@@ -1,8 +1,9 @@
 [
   {
     "id": 1,
+    "slug": "4clover",
     "name": "4Clover Website (4clover.id)",
-    "image": "https://res.cloudinary.com/dgnnshujm/image/upload/v1782386272/Desain_tanpa_judul_lvi65j.png",
+    "image": "/images/projects/4clover.webp",
     "category": "Fullstack Web Development",
     "description": "4clover is a CRUD website used for content management; 4clover is a video editing agency.",
     "specifications": ["MongoDB", "ExpressJS", "NextJS", "NodeJS"],
@@ -13,8 +14,9 @@
   },
   {
     "id": 2,
+    "slug": "rest-countries",
     "name": "API Rest Countries (restcountries.com)",
-    "image": "https://res.cloudinary.com/dgnnshujm/image/upload/v1776187395/WEB_BNCC_knr7n7.png",
+    "image": "/images/projects/restcountries.webp",
     "category": "Fullstack Web Development",
     "description": "A modern full-stack application built with the REST Countries API, enabling users to explore detailed information about countries worldwide. The project demonstrates API integration, authentication, CRUD operations, and responsive interface development using the MERN stack with Next.js.",
     "specifications": ["MongoDB", "ExpressJS", "NextJS", "NodeJS"],
@@ -25,8 +27,9 @@
   },
   {
     "id": 3,
+    "slug": "scrapping-website",
     "name": "Scrapping Website",
-    "image": "https://res.cloudinary.com/dgnnshujm/image/upload/v1770816442/WEB_PORTO_5_j1xkwz.png",
+    "image": "/images/projects/scrapping.webp",
     "category": "Fullstack Web Development",
     "description": "A web scraping application that automatically collects anime information from multiple online sources using Puppeteer and Cheerio. The project demonstrates automated data extraction, HTML parsing, and structured content management to deliver up-to-date information through a responsive web interface.",
     "specifications": ["Scrapping", "Cheerio", "Puppeteer", "NodeJS"],
@@ -37,8 +40,9 @@
   },
   {
     "id": 4,
+    "slug": "omdb",
     "name": "OMDB Website",
-    "image": "https://res.cloudinary.com/dgnnshujm/image/upload/v1770458317/Desain_tanpa_judul_tdwju2.png",
+    "image": "/images/projects/omdb.webp",
     "category": "Fullstack Web Development",
     "description": "A movie discovery web application powered by the OMDb API, allowing users to search and explore detailed information about films and TV series. The project demonstrates API integration, dynamic data rendering, responsive design, and an intuitive user experience for browsing entertainment content.",
     "specifications": ["ReactJS", "Tailwind", "UI/UX", "NodeJS"],
@@ -49,8 +53,9 @@
   },
   {
     "id": 5,
+    "slug": "smart-car",
     "name": "Website Controlling Smart Car",
-    "image": "https://res.cloudinary.com/dgnnshujm/image/upload/v1770268741/WEBSITE_CONTROLLING_SMART_CAR_l36yku.png",
+    "image": "/images/projects/smartcar.webp",
     "category": "Fullstack Web Development and IoT",
     "description": "A web-based IoT application designed to remotely control a smart car powered by ESP32. The system enables users to send real-time commands through an intuitive web interface while demonstrating seamless communication between web technologies and embedded hardware using RESTful APIs.",
     "specifications": ["IoT", "ReactJS", "ESP32", "ArduinoIDE"],
@@ -66,8 +71,9 @@
   },
   {
     "id": 6,
+    "slug": "akutani",
     "name": "AkuTani: AI-Powered Crop Forecasting and Pest Detection",
-    "image": "https://res.cloudinary.com/dgnnshujm/image/upload/v1798265018/Screenshot_2026-12-26_at_13.00.39_r7td1i.png",
+    "image": "/images/projects/akutani.webp",
     "category": "Fullstack Web Development and YOLO integration",
     "description": "AkuTani is an AI-powered precision agriculture platform designed to help farmers make data-driven planting decisions. It integrates real-time weather forecasts from BMKG with crop suitability analysis and YOLO-based pest detection. The platform provides location-specific crop recommendations, planting forecasts, image-based pest identification, and an AI-powered agricultural assistant to support farmers in optimizing cultivation and managing agricultural risks.",
     "specifications": ["Web", "YOLO11s", "NestJS", "RestAPI"],

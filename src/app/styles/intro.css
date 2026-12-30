@@ -1,0 +1,469 @@
+/* ------------------------------------------------------------------ */
+/*  Intro — a cinematic brand title card                               */
+/* ------------------------------------------------------------------ */
+
+.intro {
+  display: none;
+}
+
+html.intro-on .intro,
+.intro.intro-exit {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #040508;
+  color: var(--ivory);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  isolation: isolate;
+}
+
+.intro.intro-exit {
+  animation: introDissolve 0.74s cubic-bezier(0.6, 0, 0.25, 1) forwards;
+  pointer-events: none;
+}
+.intro.intro-exit.intro-fast {
+  animation-duration: 0.44s;
+}
+
+.intro-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(58% 52% at 50% 42%, #0d1326 0%, #070910 52%, #040508 100%);
+}
+
+.intro-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    circle,
+    rgba(244, 241, 234, 0.2) 1px,
+    transparent 1.4px
+  );
+  background-size: 30px 30px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 52% 48% at 50% 44%,
+    #000 0%,
+    transparent 74%
+  );
+  mask-image: radial-gradient(
+    ellipse 52% 48% at 50% 44%,
+    #000 0%,
+    transparent 74%
+  );
+  animation: introGrid 2.2s var(--ease-out) both;
+}
+
+.intro-glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(30px);
+}
+.intro-glow--a {
+  width: 46vmax;
+  height: 46vmax;
+  left: 50%;
+  top: 42%;
+  transform: translate(-88%, -92%);
+  background: radial-gradient(
+    circle,
+    rgba(77, 108, 255, 0.28) 0%,
+    transparent 66%
+  );
+  animation: introGlow 1.8s var(--ease-out) both;
+}
+.intro-glow--b {
+  width: 26vmax;
+  height: 26vmax;
+  left: 50%;
+  top: 48%;
+  transform: translate(18%, 4%);
+  background: radial-gradient(
+    circle,
+    rgba(255, 152, 124, 0.2) 0%,
+    transparent 66%
+  );
+  animation: introGlow 1.8s 0.15s var(--ease-out) both;
+}
+
+.intro-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(16px, 2.6vh, 28px);
+  will-change: transform;
+}
+
+.intro-coin {
+  position: relative;
+  width: clamp(104px, 12.5vw, 152px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  animation: introCoin 1.05s var(--ease-out) 0.04s both;
+}
+
+.intro-coin-orbit {
+  position: absolute;
+  inset: -17%;
+  border-radius: 50%;
+  border: 1px dashed rgba(244, 241, 234, 0.14);
+  animation: introSpin 30s linear infinite;
+}
+
+.intro-ring {
+  position: absolute;
+  inset: -27%;
+  width: 154%;
+  height: 154%;
+  animation: introSpin 16s linear infinite;
+  overflow: visible;
+}
+.intro-ring-draw {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: introRing 1.75s var(--ease-out) 0.12s both;
+  filter: drop-shadow(0 0 6px rgba(105, 232, 199, 0.55));
+}
+
+.intro-disc {
+  position: relative;
+  width: 72%;
+  aspect-ratio: 1;
+  border-radius: 27%;
+  overflow: hidden;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.2),
+    0 34px 80px -24px rgba(0, 0, 0, 0.95),
+    0 0 90px -12px rgba(105, 232, 199, 0.28);
+  animation: introIcon 1.15s var(--ease-out) 0.12s both;
+}
+.intro-disc img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.intro-word {
+  display: flex;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(4.2rem, 11vw, 9.6rem);
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  padding-left: 0.045em;
+}
+.intro-letter {
+  display: inline-block;
+  overflow: hidden;
+  padding-block: 0.12em 0.08em;
+  margin-block: -0.12em -0.08em;
+}
+.intro-letter > span {
+  display: inline-block;
+  transform-origin: 0% 100%;
+  animation: introLetter 0.95s var(--ease-out) both;
+  animation-delay: calc(0.5s + var(--i) * 0.055s);
+}
+
+.intro-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  animation: introFadeUp 0.8s var(--ease-out) 1s both;
+}
+.intro-tag span {
+  color: var(--mint);
+  margin-inline: 4px;
+}
+
+.intro-foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(20px, 4.2vh, 40px);
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-inline: var(--gutter);
+  animation: introFade 0.9s var(--ease-out) 1.05s both;
+}
+.intro-foot-side {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+.intro-foot-right {
+  text-align: right;
+}
+.intro-mid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: min(300px, 34vw);
+}
+.intro-words {
+  position: relative;
+  height: 16px;
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+.intro-words span {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  opacity: 0;
+  animation: introWord 0.56s var(--ease-out) both;
+  animation-delay: calc(0.25s + var(--i) * 0.4s);
+}
+.intro-progress {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: rgba(244, 241, 234, 0.14);
+  overflow: hidden;
+}
+.intro-progress i {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--blue), var(--mint));
+  transform-origin: 0 50%;
+  animation: introProgress 1.8s cubic-bezier(0.3, 0.6, 0.2, 1) 0.1s both;
+}
+
+.intro-skip {
+  position: absolute;
+  top: 26px;
+  right: var(--gutter);
+  z-index: 4;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  animation: introFade 1s 1.15s both;
+}
+
+/* exit choreography — the brand mark pushes toward the viewer while the
+   card dissolves into the hero, which is already animating underneath. */
+.intro.intro-exit .intro-coin {
+  animation: introCoinOut 0.64s cubic-bezier(0.45, 0, 0.3, 1) both;
+}
+.intro.intro-exit .intro-word {
+  animation: introWordOut 0.46s cubic-bezier(0.5, 0, 0.75, 0.2) both;
+}
+.intro.intro-exit .intro-tag,
+.intro.intro-exit .intro-foot,
+.intro.intro-exit .intro-skip {
+  animation: none;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+.intro.intro-exit .intro-glow {
+  animation: none;
+  transition: opacity 0.5s ease;
+  opacity: 0.35;
+}
+
+@keyframes introDissolve {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0) brightness(1);
+  }
+  70% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.05);
+    filter: blur(10px) brightness(1.15);
+  }
+}
+@keyframes introCoinOut {
+  from {
+    transform: none;
+    opacity: 1;
+    filter: blur(0);
+  }
+  to {
+    transform: scale(2.35);
+    opacity: 0;
+    filter: blur(9px);
+  }
+}
+@keyframes introWordOut {
+  from {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-22px) scale(0.96);
+    filter: blur(6px);
+  }
+}
+@keyframes introGrid {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 0.55;
+    transform: none;
+  }
+}
+@keyframes introGlow {
+  from {
+    opacity: 0;
+    filter: blur(50px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(30px);
+  }
+}
+@keyframes introCoin {
+  from {
+    opacity: 0;
+    transform: scale(0.55) rotate(-12deg);
+    filter: blur(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+@keyframes introIcon {
+  from {
+    transform: scale(1.4) rotate(-16deg);
+    clip-path: circle(0% at 50% 52%);
+  }
+  to {
+    transform: none;
+    clip-path: circle(76% at 50% 52%);
+  }
+}
+@keyframes introRing {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes introSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes introLetter {
+  from {
+    transform: translateY(114%) rotate(5deg);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes introFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes introFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes introWord {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  14% {
+    opacity: 1;
+    transform: none;
+  }
+  72% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@keyframes introProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (max-width: 760px) {
+  .intro-foot-side {
+    display: none;
+  }
+  .intro-mid {
+    width: min(260px, 68vw);
+  }
+  .intro-skip {
+    top: 20px;
+    right: 50%;
+    transform: translateX(50%);
+    white-space: nowrap;
+  }
+  .intro-tag {
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+  }
+}
+@media (max-height: 620px) {
+  .intro-foot {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro,
+  .intro.intro-exit {
+    display: none !important;
+  }
+}

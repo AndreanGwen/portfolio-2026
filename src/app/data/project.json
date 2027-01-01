@@ -86,5 +86,24 @@
     "year": "2026",
     "type": "AI Project",
     "url": "https://www.akutani.web.id/"
+  },
+  {
+    "id": 7,
+    "slug": "panda",
+    "name": "Panda: Local-First Personal Finance App for iPhone & Android",
+    "image": "https://res.cloudinary.com/dgnnshujm/image/upload/f_auto,q_auto,w_1200/v1798815512/Screenshot_2027-01-01_at_21.57.43_obykao.png",
+    "category": "Mobile App Development",
+    "description": "Panda is a local-first personal finance app for iPhone and Android that unifies all accounts, expenses, subscriptions, budgets, and savings goals in one place. Built with SwiftUI, SwiftData, and Swift Charts on iOS and Kotlin, Jetpack Compose, and Room on Android, it features on-device receipt capture via Panda Tap, encrypted backups, and CSV export — private by design with no login or cloud, and open source.",
+    "specifications": ["NextJS", "SwiftUI", "Kotlin", "Jetpack Compose", "Room"],
+    "task": [
+      "iOS & Android Development",
+      "Local-First Data Storage",
+      "On-Device Receipt Capture",
+      "Landing Page Design",
+      "Open Source"
+    ],
+    "year": "2026",
+    "type": "Open Source Project",
+    "url": "https://panda-landing-page.vercel.app/"
   }
 ]

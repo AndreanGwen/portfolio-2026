@@ -28,7 +28,10 @@ export type EducationItem = {
   type: string;
 };
 
-export const projects = projectJson as Project[];
+/** Newest projects first (descending id), so new cards appear at the top. */
+export const projects = [...(projectJson as Project[])].sort(
+  (a, b) => b.id - a.id
+);
 export const education = educationJson as EducationItem[];
 
 export const profile = {
@@ -245,7 +248,7 @@ export const faqs = [
   {
     question: "What kind of projects has he built?",
     answer:
-      "Six case studies are listed on this site: 4Clover (a CMS for a video editing agency), AkuTani (AI crop forecasting and pest detection), a web-controlled ESP32 smart car, an anime scraping site, a REST Countries app, and an OMDb movie search app.",
+      "Seven case studies are listed on this site: Panda (a local-first personal finance app for iPhone and Android), 4Clover (a CMS for a video editing agency), AkuTani (AI crop forecasting and pest detection), a web-controlled ESP32 smart car, an anime scraping site, a REST Countries app, and an OMDb movie search app.",
   },
   {
     question: "Is he open to work or collaboration?",

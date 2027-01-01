@@ -183,7 +183,7 @@ export default function ResumePage() {
                 <em className="serif-it tone-mint">Browse the projects.</em>
               </>
             }
-            lead="Six case studies across full-stack web, IoT, and AI — with the stack, tasks, and links for each one."
+            lead="Seven case studies across full-stack web, mobile, IoT, and AI — with the stack, tasks, and links for each one."
             secondary={{ label: "See projects", href: "/project" }}
           />
         </main>

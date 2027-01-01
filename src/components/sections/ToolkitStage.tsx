@@ -18,7 +18,12 @@ import {
   TbBrandTypescript,
 } from "react-icons/tb";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { stackGroups } from "@/lib/portfolio-data";
+import { projects, stackGroups } from "@/lib/portfolio-data";
+
+const TOOL_COUNT = stackGroups.reduce(
+  (total, group) => total + group.items.length,
+  0
+);
 
 const ICONS: Record<string, IconType> = {
   react: FaReact,
@@ -115,8 +120,10 @@ export function ToolkitStage({
           </Tabs>
 
           <div className="toolkit-foot">
-            <span>12 tools</span>
-            <span>Listed on this site · used across the 6 projects</span>
+            <span>{TOOL_COUNT} tools</span>
+            <span>
+              Listed on this site · used across the {projects.length} projects
+            </span>
           </div>
         </div>
       </div>

@@ -12,12 +12,12 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Six full-stack, IoT and AI projects by AndreanGwen — 4Clover, AkuTani, ESP32 Smart Car, Scrapping Website, REST Countries and OMDb.",
+    "Seven full-stack, mobile, IoT and AI projects by AndreanGwen — Panda, 4Clover, AkuTani, ESP32 Smart Car, Scrapping Website, REST Countries and OMDb.",
   alternates: { canonical: "/project/" },
   openGraph: {
     title: "Projects · AndreanGwen",
     description:
-      "Six full-stack, IoT and AI projects by AndreanGwen — from CMS platforms to crop-forecasting AI and a web-controlled smart car.",
+      "Seven full-stack, mobile, IoT and AI projects by AndreanGwen — from a local-first iPhone and Android finance app to CMS platforms, crop-forecasting AI and a web-controlled smart car.",
     url: "/project/",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "AndreanGwen projects" }],
   },
@@ -32,7 +32,7 @@ const jsonLd = {
       url: `${siteUrl}/project/`,
       name: "Projects · AndreanGwen",
       description:
-        "Six full-stack, IoT and AI projects by AndreanGwen.",
+        "Seven full-stack, mobile, IoT and AI projects by AndreanGwen.",
       isPartOf: { "@id": `${siteUrl}/#website` },
     },
     {
@@ -75,7 +75,7 @@ export default function ProjectPage() {
       <div id="atas" data-anchor="flush">
         <main id="konten">
           <SubHero
-            eyebrow="Projects · 06 entries"
+            eyebrow="Projects · 07 entries"
             title={
               <>
                 Things I&apos;ve
@@ -84,7 +84,7 @@ export default function ProjectPage() {
               </>
             }
             lead="A showcase of my featured projects, highlighting experience in designing, developing, and deploying scalable applications using modern technologies and best practices."
-            meta={["Web · IoT · AI", "2025 — 2026", "6 case studies"]}
+            meta={["Web · Mobile · IoT · AI", "2025 — 2026", "7 case studies"]}
           >
             <StackMatcher />
           </SubHero>

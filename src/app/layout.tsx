@@ -50,6 +50,9 @@ export const metadata: Metadata = {
     images: ["/og.png"],
   },
   robots: { index: true, follow: true },
+  verification: {
+    google : "N9072zGu1Z4kslS6hHY6pkzOL1ZmT6t91BVUyURsev0"
+  }
 };
 
 export const viewport: Viewport = {
